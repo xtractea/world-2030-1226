@@ -7,10 +7,16 @@ FORECAST = [
 ]
 
 
+MAX_CHARS = 180
+
+
 def validate(text):
-    assert len(text) <= 180, len(text)
-    assert text.startswith("By 2030")
-    assert "fridge" in text
+    assert 0 < len(text) <= MAX_CHARS, len(text)
+    assert text.startswith("By 2030") and text.endswith(".")
+    assert "\n" not in text and "  " not in text, "one clean line only"
+    assert text.count(".") == 1, "forecast must be a single sentence"
+    for keyword in ("fridge", "salad", "ice maker"):
+        assert keyword in text, keyword
     return text
 
 
